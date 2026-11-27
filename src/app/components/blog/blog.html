@@ -1,0 +1,166 @@
+<div class="blog-box-1">
+
+  <div class="blog-box-2">
+    <div class="blog-box-3"></div>
+    <div class="blog-box-4"></div>
+    <div class="blog-box-5">
+      <div class="blog-box-6"></div>
+      <div class="blog-box-7"></div>
+    </div>
+    <div class="blog-box-8">
+      <span class="section-label blog-text-1"><i class="fa-regular fa-newspaper blog-icon-1"></i>مدونتنا</span>
+      <h1 class="blog-title-1">استكشف <span class="gradient-text blog-text-2">مقالاتنا</span></h1>
+      <p class="blog-text-3">اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث</p>
+    </div>
+  </div>
+
+  <div class="blog-box-9">
+    <div class="blog-box-10">
+      <div class="blog-box-11">
+
+        <div class="blog-box-12">
+          <input type="text" placeholder="ابحث في المقالات..." class="input-dark blog-input-1"
+            [value]="searchText()" (input)="onSearch($event)" />
+          <i class="fa-solid fa-magnifying-glass blog-icon-2"></i>
+        </div>
+
+        <div class="blog-box-13">
+          <button (click)="selectCategory('all')"
+            class="blog-btn-1"
+            [class.active]="selectedCategory() === 'all'" [class.inactive]="!(selectedCategory() === 'all')">
+            جميع المقالات
+          </button>
+          @for (cat of categories(); track cat.name) {
+            <button (click)="selectCategory(cat.name)"
+              class="blog-btn-1"
+              [class.active]="selectedCategory() === cat.name" [class.inactive]="!(selectedCategory() === cat.name)">
+              {{ cat.name }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="posts-list" class="blog-box-14">
+
+    <div class="blog-box-15">
+      <p class="blog-text-4">
+        عرض <span class="blog-text-5">{{ filteredPosts().length }}</span>
+        {{ filteredPosts().length === 1 ? 'مقالة' : 'مقالات' }}
+        @if (selectedCategory() !== 'all') {
+          <span> في <span class="blog-text-6">{{ selectedCategory() }}</span></span>
+        }
+      </p>
+
+      <div class="blog-box-16">
+        <div class="blog-box-17">
+          <button (click)="viewMode.set('grid')" title="عرض شبكي"
+            class="blog-btn-2"
+            [class.active]="viewMode() === 'grid'" [class.inactive]="!(viewMode() === 'grid')">
+            <i class="fa-solid fa-table-cells-large blog-icon-3"></i>
+          </button>
+          <button (click)="viewMode.set('list')" title="عرض قائمة"
+            class="blog-btn-2"
+            [class.active]="viewMode() === 'list'" [class.inactive]="!(viewMode() === 'list')">
+            <i class="fa-solid fa-bars blog-icon-3"></i>
+          </button>
+        </div>
+
+        @if (searchText() || selectedCategory() !== 'all') {
+          <button (click)="resetFilters()" class="blog-btn-3">
+            <i class="fa-solid fa-xmark blog-icon-1"></i>مسح الفلاتر
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (pagedPosts().length > 0) {
+
+      @if (viewMode() === 'grid') {
+        <div class="blog-box-18">
+          @for (post of pagedPosts(); track post.id) {
+            <app-post-card [post]="post" />
+          }
+        </div>
+      } @else {
+        <div class="blog-box-19">
+          @for (post of pagedPosts(); track post.id) {
+            <article class="group blog-article-1">
+              <a [routerLink]="['/blog', post.slug]" class="blog-link-1">
+                <div class="blog-box-20">
+                  <img [src]="post.image" [alt]="post.title" class="blog-img-1" />
+                  <div class="blog-box-21"></div>
+                </div>
+                <div class="blog-box-22">
+                  <div class="blog-box-23">
+                    <span class="blog-text-7">{{ post.category }}</span>
+                    <span class="blog-text-8"><i class="fa-regular fa-clock blog-icon-1"></i>{{ post.readTime }}</span>
+                    <span class="blog-text-8"><i class="fa-regular fa-calendar blog-icon-1"></i>{{ post.date | arabicDate }}</span>
+                  </div>
+                  <h2 class="blog-heading-1">{{ post.title }}</h2>
+                  <p class="blog-text-9">{{ post.excerpt }}</p>
+                  <div class="blog-box-24">
+                    <div class="blog-box-25">
+                      <img [src]="post.author.avatar" [alt]="post.author.name" class="blog-img-2" />
+                      <div>
+                        <p class="blog-text-10">{{ post.author.name }}</p>
+                        <p class="blog-text-11">{{ post.author.role }}</p>
+                      </div>
+                    </div>
+                    <span class="blog-text-12">
+                      اقرأ المقال <i class="fa-solid fa-arrow-left blog-icon-1"></i>
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          }
+        </div>
+      }
+
+      @if (totalPages() > 1) {
+        <div class="blog-box-26">
+          <button (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1"
+            class="blog-btn-4"
+            [class.active]="currentPage() === 1" [class.inactive]="!(currentPage() === 1)">
+            <i class="fa-solid fa-chevron-right blog-icon-3"></i>
+          </button>
+
+          <div class="blog-box-27">
+            @for (page of pageNumbers(); track $index) {
+              @if (page === '...') {
+                <span class="blog-text-13">...</span>
+              } @else {
+                <button (click)="goToPage(page)"
+                  class="blog-btn-5"
+                  [class.active]="currentPage() === page" [class.inactive]="!(currentPage() === page)">
+                  {{ page }}
+                </button>
+              }
+            }
+          </div>
+
+          <button (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()"
+            class="blog-btn-4"
+            [class.active]="currentPage() === totalPages()" [class.inactive]="!(currentPage() === totalPages())">
+            <i class="fa-solid fa-chevron-left blog-icon-3"></i>
+          </button>
+        </div>
+
+        <p class="blog-text-14">صفحة {{ currentPage() }} من {{ totalPages() }}</p>
+      }
+    } @else {
+      <div class="blog-box-28">
+        <div class="blog-box-29">
+          <i class="fa-regular fa-face-frown blog-icon-4"></i>
+        </div>
+        <h3 class="blog-heading-2">لا توجد مقالات</h3>
+        <p class="blog-text-15">حاول تعديل البحث أو الفلتر للعثور على ما تبحث عنه.</p>
+        <button (click)="resetFilters()" class="btn-primary blog-btn-6">
+          <i class="fa-solid fa-rotate-right blog-icon-1"></i>إعادة تعيين الفلاتر
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,79 @@
+<footer class="footer-footer-1">
+  <div class="footer-box-1"></div>
+  <div class="footer-box-2"></div>
+
+  <div class="footer-box-3">
+    <div class="footer-box-4">
+
+      <div class="footer-box-5">
+        <a routerLink="/" class="group footer-link-1">
+          <div class="footer-box-6" style="box-shadow: rgba(249, 115, 22, 0.3) 0px 4px 20px;">
+            <span class="footer-text-1">ع</span>
+          </div>
+          <span class="footer-text-2">عدسة</span>
+        </a>
+        <p class="footer-text-3">مدونة متخصصة في فن التصوير الفوتوغرافي، نشارك معكم أسرار المحترفين ونصائح عملية لتطوير مهاراتكم.</p>
+        <div class="footer-box-7">
+          @for (s of socials; track s.name) {
+            <a [href]="s.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="s.name"
+              class="footer-link-2">
+              <i [class]="s.icon"></i>
+            </a>
+          }
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-heading-1">
+          <span class="footer-text-4"></span>استكشف
+        </h3>
+        <ul class="footer-list-1">
+          <li><a routerLink="/" class="group footer-link-3"><i class="fa-solid fa-chevron-left footer-icon-1"></i>الرئيسية</a></li>
+          <li><a routerLink="/blog" class="group footer-link-3"><i class="fa-solid fa-chevron-left footer-icon-1"></i>المدونة</a></li>
+          <li><a routerLink="/about" class="group footer-link-3"><i class="fa-solid fa-chevron-left footer-icon-1"></i>من نحن</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading-1">
+          <span class="footer-text-4"></span>التصنيفات
+        </h3>
+        <ul class="footer-list-1">
+          @for (c of categories; track c) {
+            <li>
+              <a routerLink="/blog" [queryParams]="{ category: c }" class="group footer-link-3">
+                <i class="fa-solid fa-chevron-left footer-icon-1"></i>{{ c }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading-1">
+          <span class="footer-text-4"></span>ابقى على اطلاع
+        </h3>
+        <p class="footer-text-5">اشترك للحصول على أحدث المقالات والتحديثات.</p>
+        <form class="footer-form-1" (submit)="$event.preventDefault()">
+          <div class="footer-box-8">
+            <input type="email" placeholder="أدخل بريدك الإلكتروني"
+              class="footer-input-1" />
+          </div>
+          <button type="submit" class="btn-primary footer-btn-1">اشترك</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-box-9">
+    <div class="footer-box-10">
+      <div class="footer-box-11">
+        <p class="footer-text-6">© 2026 عدسة. صنع بكل <i class="fa-solid fa-heart footer-icon-2"></i> جميع الحقوق محفوظة.</p>
+        <div class="footer-box-12">
+          <a routerLink="/privacy" class="footer-link-4">سياسة الخصوصية</a>
+          <a routerLink="/terms" class="footer-link-4">شروط الخدمة</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

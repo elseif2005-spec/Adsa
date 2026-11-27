@@ -1,0 +1,11 @@
+.app-box-1 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fafc;
+}
+
+.app-main-1 {
+  flex-grow: 1;
+  padding-top: 80px;
+}

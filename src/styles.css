@@ -1,0 +1,202 @@
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+html {
+  line-height: 1.5;
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  color: #fff;
+  background-color: #0a0a0a;
+  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button, input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: transparent;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  color: #fff;
+  background-color: #f97316;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #f97316; }
+
+/* ---------- Animations ---------- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes pulse {
+  50% { opacity: 0.5; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(-25%); }
+  50% { transform: none; }
+}
+
+.blob { animation: float 8s ease-in-out infinite; }
+.animate-fade-in { animation: fade-in 0.6s ease-out both; }
+
+/* ---------- Shared classes used in many pages ---------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 16px 32px;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  transition: all 0.3s;
+}
+.btn-primary:hover { transform: translateY(-2px); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 16px 32px;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 9999px;
+  background: transparent;
+  border: 1px solid #333;
+  transition: all 0.3s;
+}
+.btn-secondary:hover {
+  color: #f97316;
+  background: #f973161a;
+  border-color: #f97316;
+}
+
+.card {
+  border-radius: 24px;
+  overflow: hidden;
+  background: #161616;
+  border: 1px solid #262626;
+  transition: all 0.5s;
+}
+.card:hover { border-color: #333; transform: translateY(-4px); }
+
+.glass-card {
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  background: #161616cc;
+  border: 1px solid #262626;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #f97316;
+  background: #f973161a;
+  border: 1px solid #f973164d;
+  border-radius: 9999px;
+}
+.section-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #f97316;
+  border-radius: 9999px;
+  animation: pulse 2s infinite;
+}
+
+.section-title {
+  font-size: 36px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #fff;
+}
+.section-subtitle {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.625;
+  color: #a3a3a3;
+}
+@media (min-width: 768px) {
+  .section-title { font-size: 48px; }
+}
+
+.gradient-text {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(135deg, #f97316, #fbbf24);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.input-dark {
+  width: 100%;
+  padding: 16px 20px;
+  color: #fff;
+  border-radius: 12px;
+  background: #161616;
+  border: 1px solid #262626;
+  outline: none;
+  transition: all 0.3s;
+}
+.input-dark::placeholder { color: #737373; }
+.input-dark:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px #f973161a;
+}

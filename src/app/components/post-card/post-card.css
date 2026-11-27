@@ -1,0 +1,184 @@
+.post-card-article-1 {
+  overflow: hidden;
+}
+
+.post-card-link-1 {
+  display: block;
+}
+
+.post-card-box-1 {
+  position: relative;
+  height: 208px;
+  overflow: hidden;
+}
+
+.post-card-img-1 {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition-property: transform;
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+.group:hover .post-card-img-1 {
+  transform: scale(1.1);
+}
+
+.post-card-box-2 {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent, transparent);
+  transition-property: opacity;
+  transition-duration: 500ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.group:hover .post-card-box-2 {
+  opacity: 1;
+}
+
+.post-card-box-3 {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.post-card-text-1 {
+  padding-left: 12px;
+  padding-right: 12px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  background-color: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  border-radius: 9999px;
+  border: 1px solid;
+  border-color: #333333;
+}
+
+.post-card-box-4 {
+  padding: 24px;
+}
+
+.post-card-box-5 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #737373;
+  margin-bottom: 12px;
+}
+
+.post-card-text-2 {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+
+.post-card-text-3 {
+  width: 4px;
+  height: 4px;
+  background-color: #525252;
+  border-radius: 9999px;
+}
+
+.post-card-heading-1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.25;
+  transition-property: color, background-color, border-color;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.group:hover .post-card-heading-1 {
+  color: #f97316;
+}
+
+.post-card-text-4 {
+  color: #a3a3a3;
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.625;
+}
+
+.post-card-box-6 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid;
+  border-color: #262626;
+}
+
+.post-card-box-7 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.post-card-img-2 {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px #262626;
+}
+
+.post-card-text-5 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.post-card-text-6 {
+  font-size: 12px;
+  line-height: 16px;
+  color: #737373;
+}
+
+.post-card-box-8 {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background-color: rgba(249, 115, 22, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid;
+  border-color: rgba(249, 115, 22, 0.2);
+  transition-property: color, background-color, border-color;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.group:hover .post-card-box-8 {
+  background-color: #f97316;
+  border-color: transparent;
+}
+
+.post-card-icon-2 {
+  font-size: 12px;
+  line-height: 16px;
+  color: #f97316;
+}
+.group:hover .post-card-icon-2 {
+  color: #ffffff;
+}

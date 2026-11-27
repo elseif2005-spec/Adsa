@@ -1,0 +1,60 @@
+<nav class="navbar-nav-1">
+  <div class="navbar-box-1">
+    <div class="navbar-box-2">
+
+      <a routerLink="/" class="group navbar-link-1">
+        <div class="navbar-box-3">
+          <img src="logo.png" alt="Photography Logo" class="navbar-img-1" />
+        </div>
+        <div class="navbar-box-4">
+          <span class="navbar-text-1">عدسة</span>
+          <span class="navbar-text-2">عالم التصوير الفوتوغرافي</span>
+        </div>
+      </a>
+
+      <div class="navbar-box-5">
+        <div class="navbar-box-6">
+          @for (link of links; track link.path) {
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+              class="navbar-link-2"
+            >{{ link.label }}</a>
+          }
+        </div>
+      </div>
+
+      <div class="navbar-box-7">
+        <button class="navbar-btn-1">
+          <i class="fa-solid fa-magnifying-glass navbar-icon-1"></i>
+        </button>
+        <a routerLink="/blog" class="btn-primary navbar-link-3">ابدأ القراءة</a>
+      </div>
+
+      <button
+        (click)="toggleMenu()"
+        class="navbar-btn-2"
+      >
+        <i class="fa-solid navbar-icon-1" [class.fa-bars]="!menuOpen" [class.fa-xmark]="menuOpen"></i>
+      </button>
+    </div>
+
+    <div class="mobile-menu navbar-box-8" [class.open]="menuOpen">
+      <div class="navbar-box-9">
+        <div class="navbar-box-10">
+          @for (link of links; track link.path) {
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+              (click)="closeMenu()"
+              class="navbar-link-4"
+            >{{ link.label }}</a>
+          }
+          <a routerLink="/blog" (click)="closeMenu()" class="btn-primary navbar-link-5">ابدأ القراءة</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
